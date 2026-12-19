@@ -53,7 +53,24 @@ Les modèles vocaux ne sont pas dans le dépôt (dossier `models/`, ignoré par 
   <https://huggingface.co/rhasspy/piper-voices> (dossier `fr/fr_FR`), à placer dans `models/piper/`
 - **Whisper** : téléchargé automatiquement au premier usage (modèle `base`)
 
-## Lancer
+## Installateur Windows
+
+Pour fabriquer un installateur (`dist\Marc-Setup-0.1.0.exe`, ~88 Mo) :
+
+```powershell
+npm run dist
+```
+
+L'installateur copie l'application dans `%LOCALAPPDATA%\Programs\Marc` (sans droits administrateur, dossier au choix). Au **premier
+lancement**, Marc demande l'accord pour télécharger ses composants dans `%LOCALAPPDATA%\Marc` : environnement Python
+(~600 Mo), modèle Vosk (42 Mo), voix Piper (64 Mo) et, si Ollama est installé, `qwen2.5:3b` (~2 Go). Les téléchargements
+interrompus reprennent au lancement suivant. **Python 3.10 à 3.13 doit être installé** sur le PC ; Ollama est à installer
+séparément (<https://ollama.com/download>).
+
+Installé, les données (`data\`), les modèles et le fichier `.env` vivent dans `%LOCALAPPDATA%\Marc` : une mise à jour ou une
+désinstallation ne les supprime pas. Le programme n'est pas signé : Windows SmartScreen peut afficher un avertissement.
+
+## Lancer (développement)
 
 ```powershell
 npm start

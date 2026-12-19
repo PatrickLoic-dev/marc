@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Installation de Marc</title>
+<style>
+  body { margin: 0; font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif; color: #e8ecf4; background: #121620; }
+  header { padding: 18px 22px 8px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0; color: #9aa6bd; }
+  #log { margin: 10px 22px 0; height: 240px; overflow: auto; background: #0b0e15; border-radius: 8px; padding: 10px 12px;
+         font: 12px/1.45 Consolas, monospace; color: #b8c3da; white-space: pre-wrap; }
+  #status { padding: 12px 22px 0; font-weight: 600; }
+  footer { padding: 12px 22px 18px; text-align: right; }
+  button { font: inherit; padding: 6px 16px; border-radius: 6px; border: 0; background: #3b6cf5; color: #fff; cursor: pointer; }
+  button[disabled] { opacity: .4; cursor: default; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Installation de Marc</h1>
+  <p>Marc prépare ses composants. Tu peux laisser cette fenêtre ouverte : les téléchargements reprennent là où ils se sont arrêtés.</p>
+</header>
+<div id="status">Préparation…</div>
+<div id="log"></div>
+<footer><button id="close" disabled>Fermer</button></footer>
+<script src="setup.js"></script>
+</body>
+</html>

@@ -13,3 +13,7 @@ piper-tts>=1.3
 uiautomation
 vosk
 winocr
+psutil
+pyperclip
+send2trash
+Pillow

@@ -5,12 +5,78 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "setup:py": "python -m venv sidecar/.venv && sidecar\\.venv\\Scripts\\python -m pip install -r sidecar/requirements.txt"
+    "setup:py": "python -m venv sidecar/.venv && sidecar\\.venv\\Scripts\\python -m pip install -r sidecar/requirements.txt",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --win --dir"
   },
   "dependencies": {
     "three": "^0.170.0"
   },
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Patrick",
+  "build": {
+    "appId": "dev.marc.assistant",
+    "productName": "Marc",
+    "copyright": "Marc",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json",
+      "!node_modules",
+      "node_modules/three/package.json",
+      "node_modules/three/build/three.module.js"
+    ],
+    "extraResources": [
+      {
+        "from": "sidecar",
+        "to": "sidecar",
+        "filter": [
+          "**/*",
+          "!.venv/**",
+          "!**/__pycache__/**",
+          "!**/*.pyc",
+          "!.pytest_cache/**"
+        ]
+      },
+      {
+        "from": "installer",
+        "to": "installer",
+        "filter": [
+          "setup.ps1"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Marc",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "Marc-Setup-${version}.exe"
+    }
   }
 }

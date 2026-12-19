@@ -38,7 +38,7 @@ def load() -> None:
     try:
         from vosk import KaldiRecognizer, Model, SetLogLevel
         SetLogLevel(-1)
-        path = config.ROOT / "models" / "vosk" / "vosk-model-small-fr-0.22"
+        path = config.MODELS_DIR / "vosk" / "vosk-model-small-fr-0.22"
         if not path.exists():
             error = "modèle Vosk absent"
             return

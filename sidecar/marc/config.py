@@ -4,7 +4,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(ROOT / ".env")
+HOME = Path(os.environ.get("MARC_HOME") or ROOT)        # installé : dossier utilisateur (données, modèles, .env)
+DATA_DIR = HOME / "data"
+MODELS_DIR = HOME / "models"
+load_dotenv(HOME / ".env")
 
 
 def _bool(name: str, default: bool) -> bool:
@@ -30,7 +33,7 @@ TTS_ENABLED = _bool("MARC_TTS", True)                  # Marc parle
 STT_MODEL = os.getenv("MARC_STT_MODEL", "base")        # tiny | base | small (local, CPU)
 TTS_ENGINE = os.getenv("MARC_TTS_ENGINE", "piper").lower()   # piper (local, rapide) | edge (en ligne)
 PIPER_VOICE = os.getenv("MARC_PIPER_VOICE", "fr_FR-tom-medium")
-PIPER_DIR = ROOT / "models" / "piper"
+PIPER_DIR = MODELS_DIR / "piper"
 TTS_VOICE = os.getenv("MARC_TTS_VOICE", "fr-FR-HenriNeural")  # voix edge-tts
 MIC_DEVICE = os.getenv("MARC_MIC_DEVICE") or None      # index ou nom ; défaut = micro Windows
 WAKE_GATE = os.getenv("MARC_WAKE_GATE", "1") != "0"   # Whisper seulement après « Marc » entendu par Vosk

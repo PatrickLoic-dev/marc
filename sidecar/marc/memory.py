@@ -12,7 +12,7 @@ import unicodedata
 
 from . import config
 
-DATA = config.ROOT / "data"
+DATA = config.DATA_DIR
 _lock = threading.RLock()
 
 _REFUSE = re.compile(r"mot de passe|password|passwd|code (secret|pin|bancaire)|\bpin\b|cl[ée] (api|secr|priv)|"
